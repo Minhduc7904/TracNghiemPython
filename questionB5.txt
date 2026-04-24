@@ -1,0 +1,897 @@
+Câu 1: Future trong Dart dùng để làm gì?
+
+
+A. Lưu dữ liệu
+
+
+B. Xử lý UI
+
+  
+
+C. Xử lý bất đồng bộ
+
+  
+
+D. Vẽ widget
+
+Câu 2: Future trả về bao nhiêu giá trị?
+
+  
+
+A. 0
+
+  
+
+B. 1
+
+  
+
+C. Nhiều
+
+  
+
+D. Vô hạn
+
+Câu 3: Trạng thái nào KHÔNG thuộc Future?
+
+  
+
+A. Pending
+
+  
+
+B. Completed
+
+  
+
+C. Error
+
+  
+
+D. Streaming
+
+Câu 4: Từ khóa nào dùng với Future?
+
+  
+
+A. sync
+
+  
+
+B. async
+
+  
+
+C. yield
+
+  
+
+D. listen
+
+Câu 5: await chỉ dùng trong hàm nào?
+
+  
+
+A. static
+
+  
+
+B. async
+
+  
+
+C. main
+
+  
+
+D. void
+
+Câu 6: Future thường dùng cho?
+
+  
+
+A. Realtime
+
+  
+
+B. Animation
+
+  
+
+C. API call
+
+  
+
+D. UI
+
+Câu 7: .then() dùng để làm gì?
+
+  
+
+A. Loop
+
+  
+
+B. Nhận kết quả Future
+
+  
+
+C. Throw error
+
+  
+
+D. Delay
+
+Câu 8: Cách nào clean hơn?
+
+  
+
+A. then
+
+  
+
+B. await
+
+  
+
+C. giống nhau
+
+  
+
+D. không dùng
+
+Câu 9: Future có thể bị lỗi không?
+
+  
+
+A. Không
+
+  
+
+B. Có
+
+  
+
+C. Chỉ debug
+
+  
+
+D. Chỉ web
+
+Câu 10: Dùng gì để bắt lỗi Future?
+
+  
+
+A. try-catch
+
+  
+
+B. loop
+
+  
+
+C. break
+
+  
+
+D. continue
+
+Câu 11: Future.delayed dùng để?
+
+  
+
+A. delay code
+
+  
+
+B. gọi API
+
+  
+
+C. parse JSON
+
+  
+
+D. render UI
+
+Câu 12: Future kết thúc khi nào?
+
+  
+
+A. Khi emit nhiều lần
+
+  
+
+B. Khi return hoặc throw
+
+  
+
+C. Khi UI update
+
+  
+
+D. Khi build
+
+Câu 13: Future có thể chain không?
+
+  
+
+A. Không
+
+  
+
+B. Có
+
+  
+
+C. Chỉ Stream
+
+  
+
+D. Chỉ async
+
+Câu 14: Future là gì?
+
+  
+
+A. Object sync
+
+  
+
+B. Value future
+
+  
+
+C. Widget
+
+  
+
+D. Stream
+
+Câu 15: FutureBuilder dùng cho?
+
+  
+
+A. UI realtime
+
+  
+
+B. UI async
+
+  
+
+C. UI static
+
+  
+
+D. UI animation
+
+Câu 16: Stream trả về bao nhiêu giá trị?
+
+  
+
+A. 1
+
+  
+
+B. 2
+
+  
+
+C. Nhiều
+
+  
+
+D. 0
+
+Câu 17: Stream dùng cho?
+
+  
+
+A. API 1 lần
+
+  
+
+B. Realtime
+
+  
+
+C. Static data
+
+  
+
+D. UI
+
+Câu 18: Keyword tạo stream?
+
+  
+
+A. async
+
+  
+
+B. async*
+
+  
+
+C. await
+
+  
+
+D. then
+
+Câu 19: yield dùng để?
+
+  
+
+A. return nhiều lần
+
+  
+
+B. break
+
+  
+
+C. delay
+
+  
+
+D. throw
+
+Câu 20: Stream lắng nghe bằng?
+
+  
+
+A. await
+
+  
+
+B. listen
+
+  
+
+C. then
+
+  
+
+D. call
+
+Câu 21: Stream kết thúc khi?
+
+  
+
+A. hết data
+
+  
+
+B. UI update
+
+  
+
+C. await
+
+  
+
+D. setState
+
+Câu 22: StreamBuilder dùng cho?
+
+  
+
+A. API
+
+  
+
+B. UI realtime
+
+  
+
+C. static
+
+  
+
+D. form
+
+Câu 23: Stream có thể lỗi không?
+
+  
+
+A. Không
+
+  
+
+B. Có
+
+  
+
+C. Chỉ web
+
+  
+
+D. Chỉ debug
+
+Câu 24: onError trong stream dùng để?
+
+  
+
+A. xử lý data
+
+  
+
+B. xử lý lỗi
+
+  
+
+C. loop
+
+  
+
+D. stop
+
+Câu 25: Broadcast stream là gì?
+
+  
+
+A. 1 listener
+
+  
+
+B. nhiều listener
+
+  
+
+C. không listener
+
+  
+
+D. UI
+
+Câu 26: Single stream là gì?
+
+  
+
+A. nhiều listener
+
+  
+
+B. 1 listener
+
+  
+
+C. UI
+
+  
+
+D. API
+
+Câu 27: Stream có cần cancel không?
+
+  
+
+A. Không
+
+  
+
+B. Có
+
+  
+
+C. Chỉ debug
+
+  
+
+D. Chỉ web
+
+Câu 28: Không cancel stream sẽ?
+
+  
+
+A. OK
+
+  
+
+B. crash
+
+  
+
+C. leak memory
+
+  
+
+D. rebuild
+
+Câu 29: Stream giống gì?
+
+  
+
+A. array
+
+  
+
+B. loop
+
+  
+
+C. data flow
+
+  
+
+D. class
+
+Câu 30: Stream phù hợp cho?
+
+  
+
+A. login
+
+  
+
+B. timer
+
+  
+
+C. form
+
+  
+
+D. static
+
+Câu 31: Stream emit bằng?
+
+  
+
+A. return
+
+  
+
+B. yield
+
+  
+
+C. break
+
+  
+
+D. await
+
+Câu 32: StreamBuilder nhận gì?
+
+  
+
+A. future
+
+  
+
+B. stream
+
+  
+
+C. widget
+
+  
+
+D. context
+
+Câu 33: snapshot trong StreamBuilder chứa?
+
+  
+
+A. data
+
+  
+
+B. error
+
+  
+
+C. state
+
+  
+
+D. tất cả
+
+Câu 34: Stream có thể infinite không?
+
+  
+
+A. Không
+
+  
+
+B. Có
+
+  
+
+C. Chỉ debug
+
+  
+
+D. Chỉ API
+
+Câu 35: Stream thường dùng với?
+
+  
+
+A. HTTP
+
+  
+
+B. WebSocket
+
+  
+
+C. JSON
+
+  
+
+D. Form
+
+Câu 36: async/await giúp gì?
+
+  
+
+A. UI đẹp
+
+  
+
+B. code dễ đọc
+
+  
+
+C. nhanh hơn
+
+  
+
+D. nhỏ hơn
+
+Câu 37: await làm gì?
+
+  
+
+A. chạy async
+
+  
+
+B. chờ Future
+
+  
+
+C. stop app
+
+  
+
+D. build
+
+Câu 38: FutureBuilder có mấy trạng thái chính?
+
+  
+
+A. 2
+
+  
+
+B. 3
+
+  
+
+C. 4
+
+  
+
+D. 5
+
+Câu 39: trạng thái loading là?
+
+  
+
+A. done
+
+  
+
+B. error
+
+  
+
+C. waiting
+
+  
+
+D. active
+
+Câu 40: snapshot.hasData nghĩa là?
+
+  
+
+A. loading
+
+  
+
+B. có data
+
+  
+
+C. lỗi
+
+  
+
+D. null
+
+Câu 41: snapshot.hasError nghĩa là?
+
+  
+
+A. có data
+
+  
+
+B. loading
+
+  
+
+C. lỗi
+
+  
+
+D. null
+
+Câu 42: StreamBuilder update UI khi?
+
+  
+
+A. build
+
+  
+
+B. setState
+
+  
+
+C. stream emit
+
+  
+
+D. init
+
+Câu 43: FutureBuilder update khi?
+
+  
+
+A. stream
+
+  
+
+B. future complete
+
+  
+
+C. setState
+
+  
+
+D. tap
+
+Câu 44: async function luôn trả về?
+
+  
+
+A. int
+
+  
+
+B. Future
+
+  
+
+C. Stream
+
+  
+
+D. void
+
+Câu 45: yield chỉ dùng trong?
+
+  
+
+A. Future
+
+  
+
+B. Stream
+
+  
+
+C. Widget
+
+  
+
+D. Class
+
+Câu 46: async* dùng cho?
+
+  
+
+A. Future
+
+  
+
+B. Stream
+
+  
+
+C. UI
+
+  
+
+D. API
+
+Câu 47: listen trả về gì?
+
+  
+
+A. Stream
+
+  
+
+B. Future
+
+  
+
+C. Subscription
+
+  
+
+D. Widget
+
+Câu 48: Subscription dùng để?
+
+  
+
+A. parse
+
+  
+
+B. cancel
+
+  
+
+C. build
+
+  
+
+D. render
+
+Câu 49: async code giúp?
+
+  
+
+A. block UI
+
+  
+
+B. không block UI
+
+  
+
+C. crash
+
+  
+
+D. rebuild
+
+Câu 50: Stream mạnh hơn Future vì?
+
+  
+
+A. nhanh hơn
+
+  
+
+B. nhiều data
+
+  
+
+C. ít code
+
+  
+
+D. UI

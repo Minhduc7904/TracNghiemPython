@@ -1,0 +1,389 @@
+Câu 1: Vì sao không nên dùng SharedPreferences để lưu danh sách 1000 todo?
+A. Không hỗ trợ list
+B. Chậm khi serialize/deserialize
+C. Không đọc được
+D. Không lưu được
+
+Câu 2: Trong Isar, transaction (writeTxn) đảm bảo điều gì?
+A. UI update
+B. Atomic operation
+C. Async
+D. Stream
+
+Câu 3: Nếu không dùng writeTxn khi ghi dữ liệu Isar sẽ?
+A. Không compile
+B. Crash runtime
+C. Không lưu data
+D. Tự động xử lý
+
+Câu 4: Khi nào nên dùng index trong Isar?
+A. UI
+B. Query nhiều lần
+C. API
+D. Animation
+
+Câu 5: Index trong DB giúp gì?
+A. Lưu data
+B. Tăng tốc query
+C. Render
+D. API
+
+Câu 6: Hive không phù hợp khi?
+A. Data nhỏ
+B. Query phức tạp
+C. Cache
+D. Config
+
+Câu 7: Isar dùng kiểu query gì?
+A. SQL string
+B. Dart fluent API
+C. JSON
+D. XML
+
+Câu 8: SQLite join table có lợi khi?
+A. Data đơn giản
+B. Quan hệ phức tạp
+C. UI
+D. Animation
+
+Câu 9: Memory leak với DB thường xảy ra khi?
+A. Không đóng DB
+B. Không gọi API
+C. Không render
+D. Không await
+
+Câu 10: Offline-first app cần gì?
+A. UI
+B. Local DB + sync
+C. Widget
+D. Animation
+
+Câu 11:
+
+await isar.writeTxn(() async {
+  await isar.todos.put(todo1);
+  await isar.todos.put(todo2);
+});
+
+👉 Điều gì đúng?
+
+A. 2 record lưu riêng
+B. Atomic (cả 2 thành công hoặc fail)
+C. Chỉ todo1 lưu
+D. Không lưu
+
+Câu 12:
+
+final result = await isar.todos
+    .filter()
+    .isDoneEqualTo(true)
+    .findAll();
+
+👉 result là gì?
+
+A. Todo
+B. List<Todo>
+C. Stream
+D. Map
+
+Câu 13:
+
+await isar.todos.put(todo);
+await isar.todos.put(todo);
+
+👉 Kết quả?
+
+A. 2 record
+B. update record
+C. crash
+D. duplicate
+
+Câu 14:
+
+@collection
+class Todo {
+  Id id = Isar.autoIncrement;
+}
+
+👉 id là gì?
+
+A. string
+B. int auto tăng
+C. null
+D. dynamic
+
+Câu 15:
+
+final todos = await isar.todos.where().findAll();
+
+👉 complexity?
+
+A. O(1)
+B. O(n)
+C. O(log n)
+D. O(n²)
+
+Câu 16:
+
+.filter().titleContains("a")
+
+👉 đây là?
+
+A. exact match
+B. partial match
+C. delete
+D. update
+
+Câu 17:
+
+await isar.todos.delete(999);
+
+👉 nếu id không tồn tại?
+
+A. crash
+B. return false
+C. ignore
+D. throw
+
+Câu 18:
+
+await isar.writeTxn(() async {
+  todo.isDone = true;
+});
+
+👉 bug gì?
+
+A. không update DB
+B. crash
+C. duplicate
+D. null
+
+Câu 19:
+
+box.put('key', 'A');
+box.put('key', 'B');
+
+👉 kết quả Hive?
+
+A. 2 value
+B. B
+C. A
+D. crash
+
+Câu 20:
+
+box.get('not_exist');
+
+👉 kết quả?
+
+A. crash
+B. null
+C. error
+D. empty string
+
+Câu 21:
+
+await isar.todos.filter().findAll();
+
+👉 thiếu gì?
+
+A. where()
+B. writeTxn
+C. await
+D. put
+
+Câu 22:
+
+final result = await isar.todos.where().limit(5).findAll();
+
+👉 result?
+
+A. max 5 item
+B. đúng 5 item
+C. 1 item
+D. error
+
+Câu 23:
+
+await isar.writeTxn(() async {
+  await isar.todos.deleteAll([1,2,3]);
+});
+
+👉 ý nghĩa?
+
+A. delete 1
+B. delete nhiều
+C. update
+D. read
+
+Câu 24:
+
+final todo = Todo()..title = "A";
+
+👉 syntax này gọi là?
+
+A. cascade
+B. async
+C. stream
+D. builder
+
+Câu 25:
+
+await isar.todos.putAll(list);
+
+👉 dùng để?
+
+A. insert nhiều
+B. delete
+C. query
+D. UI
+
+Câu 26: Vì sao không nên gọi DB trực tiếp trong UI?
+A. chậm
+B. coupling cao
+C. crash
+D. memory
+
+Câu 27: Repository pattern giúp?
+A. UI đẹp
+B. tách logic
+C. nhanh hơn
+D. ít code
+
+Câu 28: Khi nào cần migration DB?
+A. đổi UI
+B. đổi schema
+C. đổi API
+D. đổi color
+
+Câu 29: Isar xử lý query async vì?
+A. UI
+B. tránh block UI
+C. API
+D. animation
+
+Câu 30: Hive adapter dùng để?
+A. parse JSON
+B. serialize object
+C. query
+D. delete
+
+Câu 31: DB index sai có thể gây?
+A. nhanh hơn
+B. chậm hơn
+C. crash
+D. UI lỗi
+
+Câu 32: Query không index sẽ?
+A. nhanh
+B. full scan
+C. crash
+D. null
+
+Câu 33: Transaction nested trong Isar?
+A. OK
+B. không nên
+C. bắt buộc
+D. crash
+
+Câu 34: Dữ liệu offline sync cần?
+A. UI
+B. conflict handling
+C. animation
+D. widget
+
+Câu 35: Cache + DB khác gì?
+A. giống nhau
+B. cache tạm
+C. DB vĩnh viễn
+D. B + C
+
+Câu 36: Query nhiều lần nên?
+A. bỏ qua
+B. index
+C. UI
+D. API
+
+Câu 37: Large dataset cần?
+A. SharedPreferences
+B. DB
+C. UI
+D. animation
+
+Câu 38: DB write nhiều lần nên?
+A. loop
+B. batch
+C. UI
+D. API
+
+Câu 39: Isar filter chain có thể?
+A. combine nhiều điều kiện
+B. chỉ 1
+C. crash
+D. null
+
+Câu 40: DB transaction fail thì?
+A. partial commit
+B. rollback
+C. ignore
+D. crash
+
+Câu 41: Tại sao Isar nhanh hơn SQLite?
+A. UI
+B. memory + native
+C. API
+D. JSON
+
+Câu 42: Khi nào nên dùng SQLite thay Isar?
+A. simple data
+B. relation phức tạp
+C. UI
+D. animation
+
+Câu 43: Nếu query 100k record không index?
+A. nhanh
+B. chậm
+C. crash
+D. ignore
+
+Câu 44: Offline-first cần giải quyết?
+A. UI
+B. sync conflict
+C. animation
+D. widget
+
+Câu 45: DB normalization dùng để?
+A. UI
+B. giảm duplicate
+C. API
+D. animation
+
+Câu 46: NoSQL trade-off là?
+A. nhanh
+B. ít relation
+C. mạnh query
+D. A + B
+
+Câu 47: Isar query builder là?
+A. SQL string
+B. Dart chain
+C. JSON
+D. XML
+
+Câu 48: DB design sai gây?
+A. UI lỗi
+B. performance kém
+C. crash
+D. animation
+
+Câu 49: Data consistency đảm bảo bởi?
+A. UI
+B. transaction
+C. API
+D. widget
+
+Câu 50: Sai lầm lớn nhất khi dùng DB local?
+A. dùng DB
+B. không index + không tách layer
+C. dùng UI
+D. dùng API

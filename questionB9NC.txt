@@ -1,0 +1,457 @@
+Câu 1:
+
+BLoC hoạt động dựa trên gì?
+A. Future
+B. Stream
+C. Sync
+D. Widget
+
+Câu 2:
+
+Luồng đúng của BLoC là?
+A. State → Event
+B. Event → State
+C. UI → State
+D. Stream → Event
+
+Câu 3:
+
+Cubit khác BLoC ở điểm gì?
+A. Không có State
+B. Không có Event
+C. Không có Stream
+D. Không có UI
+
+Câu 4:
+emit(state);
+👉 effect?
+
+A. rebuild
+B. không đổi
+C. crash
+D. loop
+
+Câu 5:
+emit(state + 1);
+emit(state + 1);
+👉 state cuối?
+
+A. +1
+B. +2
+C. không đổi
+D. crash
+
+Câu 6:
+on<Event>((event, emit) async {
+  emit(Loading());
+  emit(Success());
+});
+👉 UI?
+
+A. Loading
+B. Success
+C. cả hai
+D. crash
+
+Câu 7:
+on<Event>((event, emit) async {
+  emit(Loading());
+  await Future.delayed(...);
+  emit(Success());
+});
+👉 UI flow?
+
+A. Success
+B. Loading → Success
+C. Loading
+D. crash
+
+Câu 8:
+
+BlocBuilder rebuild khi?
+A. Event
+B. State đổi
+C. Stream
+D. UI
+
+Câu 9:
+
+BlocListener dùng để?
+A. rebuild
+B. side-effect
+C. state
+D. UI
+
+Câu 10:
+BlocListener + BlocBuilder
+👉 khác nhau?
+
+A. giống
+B. listener không rebuild
+C. builder không rebuild
+D. crash
+
+Câu 11:
+context.read<Bloc>().add(Event());
+👉 rebuild?
+
+A. có
+B. không
+C. crash
+D. đôi khi
+
+Câu 12:
+context.watch<Bloc>();
+👉 effect?
+
+A. rebuild
+B. không
+C. crash
+D. loop
+
+Câu 13:
+BlocProvider(
+ create: (_) => Bloc(),
+ child: A(),
+)
+👉 scope?
+
+A. global
+B. A subtree
+C. local
+D. static
+
+Câu 14:
+BlocProvider.value
+👉 dùng khi?
+
+A. tạo mới
+B. reuse bloc
+C. delete
+D. crash
+
+Câu 15:
+emit(Loading());
+throw Exception();
+👉 state?
+
+A. Loading
+B. Error
+C. crash
+D. none
+
+Câu 16:
+on<Event>((event, emit) {
+  emit(A());
+  emit(B());
+});
+👉 UI?
+
+A. A
+B. B
+C. cả hai
+D. crash
+
+Câu 17:
+BlocBuilder(
+ buildWhen: (prev, next) => false,
+)
+👉 effect?
+
+A. luôn rebuild
+B. không rebuild
+C. crash
+D. ignore
+
+Câu 18:
+BlocListener(
+ listenWhen: (prev, next) => false,
+)
+👉 effect?
+
+A. luôn listen
+B. không listen
+C. crash
+D. ignore
+
+Câu 19:
+state == state
+👉 emit?
+
+A. rebuild
+B. không
+C. crash
+D. loop
+
+Câu 20:
+
+Bloc dùng gì để handle concurrency?
+A. isolate
+B. stream transformer
+C. future
+D. widget
+
+Câu 21:
+add(Event());
+add(Event());
+👉 chạy?
+
+A. parallel
+B. queue
+C. ignore
+D. crash
+
+Câu 22:
+
+Bloc default event processing?
+A. concurrent
+B. sequential
+C. random
+D. none
+
+Câu 23:
+on<Event>((event, emit) async {
+ await Future.delayed(...)
+ emit(state+1);
+});
+👉 vấn đề?
+
+A. race condition
+B. crash
+C. ignore
+D. none
+
+Câu 24:
+emit(state);
+👉 best practice?
+
+A. OK
+B. avoid
+C. crash
+D. required
+
+Câu 25:
+BlocBuilder + heavy UI
+👉 vấn đề?
+
+A. rebuild cost
+B. crash
+C. memory
+D. none
+
+Câu 26:
+
+BlocSelector dùng để?
+A. filter state
+B. emit
+C. event
+D. delete
+
+Câu 27:
+BlocSelector(
+ selector: (s) => s.value
+)
+👉 rebuild khi?
+
+A. state đổi
+B. value đổi
+C. luôn
+D. không
+
+Câu 28:
+
+mutable state trong BLoC?
+A. OK
+B. bug
+C. fast
+D. none
+
+Câu 29:
+state.list.add(1);
+emit(state);
+👉 bug?
+
+A. không rebuild
+B. crash
+C. duplicate
+D. none
+
+Câu 30:
+emit([...state.list, 1]);
+👉 effect?
+
+A. rebuild
+B. không
+C. crash
+D. ignore
+
+Câu 31:
+
+Bloc close() dùng để?
+A. reset
+B. dispose
+C. rebuild
+D. none
+
+Câu 32:
+
+Bloc leak xảy ra khi?
+A. không close
+B. rebuild
+C. emit
+D. none
+
+Câu 33:
+BlocProvider(create: ...)
+
+👉 lifecycle?
+
+A. auto dispose  
+B. manual  
+C. static  
+D. none  
+
+---
+
+### Câu 34:  
+```dart
+emit trong constructor
+👉 OK?
+
+A. OK
+B. không nên
+C. crash
+D. ignore
+
+Câu 35:
+
+Bloc test dễ vì?
+A. UI
+B. pure logic
+C. async
+D. none
+
+Câu 36:
+
+Riverpod vs BLoC khác lớn nhất?
+A. syntax
+B. event-driven
+C. UI
+D. async
+
+Câu 37:
+
+Cubit emit vs BLoC emit?
+A. giống
+B. khác event
+C. khác stream
+D. none
+
+Câu 38:
+emit trong loop
+👉 nguy cơ?
+
+A. spam rebuild
+B. crash
+C. ignore
+D. none
+
+Câu 39:
+emit async nhiều lần
+👉 vấn đề?
+
+A. ordering
+B. crash
+C. memory
+D. none
+
+Câu 40:
+
+BlocBuilder trong ListView?
+A. OK
+B. rebuild nhiều
+C. crash
+D. ignore
+
+Câu 41:
+
+BlocListener trong build?
+A. OK
+B. sai
+C. crash
+D. ignore
+
+Câu 42:
+context.watch + add()
+👉 bug?
+
+A. loop
+B. crash
+C. none
+D. ignore
+
+Câu 43:
+
+BlocProvider nested?
+A. override
+B. crash
+C. ignore
+D. none
+
+Câu 44:
+
+Bloc multi provider?
+A. MultiBlocProvider
+B. BlocGroup
+C. BlocList
+D. none
+
+Câu 45:
+emit trong catch
+👉 best practice?
+
+A. emit error state
+B. ignore
+C. crash
+D. none
+
+Câu 46:
+
+Bloc vs Cubit testability?
+A. Cubit hơn
+B. Bloc hơn
+C. ngang
+D. none
+
+Câu 47:
+
+BlocObserver dùng để?
+A. debug
+B. UI
+C. state
+D. none
+
+Câu 48:
+BlocObserver.onChange
+👉 purpose?
+
+A. log state change
+B. rebuild
+C. emit
+D. none
+
+Câu 49:
+
+Enterprise chọn BLoC vì?
+A. dễ
+B. rõ ràng flow
+C. nhanh
+D. ít code
+
+Câu 50:
+
+Sai lầm lớn nhất khi dùng BLoC?
+A. logic trong UI
+B. mutate state
+C. không test
+D. tất cả

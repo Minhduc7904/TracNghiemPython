@@ -1,0 +1,570 @@
+Câu 1:
+
+class Counter extends ChangeNotifier {
+  int count = 0;
+
+  void inc() {
+    count++;
+  }
+}
+
+👉 UI sẽ?
+
+A. update
+B. không update
+C. crash
+D. duplicate
+
+Câu 2:
+
+void inc() {
+  notifyListeners();
+  count++;
+}
+
+👉 vấn đề?
+
+A. OK
+B. UI không update đúng
+C. crash
+D. duplicate
+
+Câu 3:
+
+void inc() {
+  count++;
+  notifyListeners();
+  notifyListeners();
+}
+
+👉 kết quả?
+
+A. 1 rebuild
+B. 2 rebuild
+C. crash
+D. ignore
+
+Câu 4:
+
+context.read<Counter>().count++;
+
+👉 vấn đề?
+
+A. OK
+B. không notify
+C. crash
+D. duplicate
+
+Câu 5:
+
+context.watch<Counter>().inc();
+
+👉 vấn đề?
+
+A. OK
+B. rebuild loop
+C. crash
+D. ignore
+
+Câu 6:
+
+class Counter with ChangeNotifier {
+  int count = 0;
+}
+
+👉 đúng không?
+
+A. đúng
+B. sai
+C. crash
+D. deprecated
+
+Câu 7:
+
+notifyListeners();
+notifyListeners();
+notifyListeners();
+
+👉 ảnh hưởng?
+
+A. không sao
+B. performance giảm
+C. crash
+D. ignore
+
+Câu 8:
+
+Future<void> inc() async {
+  count++;
+  await Future.delayed(Duration(seconds: 1));
+  notifyListeners();
+}
+
+👉 UI update khi nào?
+
+A. ngay
+B. sau 1s
+C. không update
+D. crash
+
+Câu 9:
+
+notifyListeners();
+await Future.delayed(...);
+notifyListeners();
+
+👉 số lần rebuild?
+
+A. 1
+B. 2
+C. 0
+D. crash
+
+Câu 10:
+
+class Counter extends ChangeNotifier {
+  int count = 0;
+
+  int get doubleCount => count * 2;
+}
+
+👉 doubleCount update khi?
+
+A. notify
+B. get
+C. init
+D. build
+
+Câu 11:
+
+context.watch<Counter>().count;
+context.watch<Counter>().count;
+
+👉 số lần listen?
+
+A. 1
+B. 2
+C. 0
+D. error
+
+Câu 12:
+
+context.read<Counter>().count;
+
+👉 UI update khi count đổi?
+
+A. có
+B. không
+C. crash
+D. đôi lúc
+
+Câu 13:
+
+Provider.of<Counter>(context);
+
+👉 default listen?
+
+A. true
+B. false
+C. null
+D. error
+
+Câu 14:
+
+Provider.of<Counter>(context, listen: false);
+
+👉 tác dụng?
+
+A. rebuild
+B. không rebuild
+C. crash
+D. duplicate
+
+Câu 15:
+
+ChangeNotifierProvider(
+  create: (_) => Counter(),
+  child: A(),
+);
+
+👉 Counter sống ở đâu?
+
+A. global
+B. scope A
+C. local
+D. static
+
+Câu 16:
+
+MultiProvider(
+  providers: [...],
+)
+
+👉 mục đích?
+
+A. UI
+B. nhiều provider
+C. animation
+D. routing
+
+Câu 17:
+
+context.watch<Counter>();
+context.read<Counter>();
+
+👉 khác nhau?
+
+A. giống
+B. rebuild vs không rebuild
+C. async
+D. sync
+
+Câu 18:
+
+final c = context.watch<Counter>();
+final x = c.count;
+
+👉 rebuild khi?
+
+A. c đổi
+B. count đổi
+C. luôn
+D. không
+
+Câu 19:
+
+context.watch<Counter>().count;
+context.watch<Counter>().doubleCount;
+
+👉 số listener?
+
+A. 1
+B. 2
+C. 0
+D. 3
+
+Câu 20:
+
+context.read<Counter>().inc();
+context.read<Counter>().inc();
+
+👉 rebuild?
+
+A. 2 lần
+B. 1 lần
+C. 0
+D. crash
+
+Câu 21:
+
+context.watch<Counter>().inc();
+
+👉 vấn đề?
+
+A. OK
+B. loop rebuild
+C. crash
+D. ignore
+
+Câu 22:
+
+Provider.of<Counter>(context, listen: true);
+
+👉 tương đương?
+
+A. read
+B. watch
+C. selector
+D. none
+
+Câu 23:
+
+Provider.of(context);
+
+👉 thiếu gì?
+
+A. type
+B. value
+C. context
+D. null
+
+Câu 24:
+
+context.watch<Counter>().count;
+setState(() {});
+
+👉 vấn đề?
+
+A. OK
+B. double rebuild
+C. crash
+D. ignore
+
+Câu 25:
+
+context.watch<Counter>().count;
+Navigator.push(...);
+
+👉 nguy cơ?
+
+A. memory leak
+B. context invalid
+C. crash
+D. none
+
+Câu 26:
+
+Consumer<Counter>(
+  builder: (_, c, __) => Text("${c.count}")
+)
+
+👉 rebuild khi?
+
+A. luôn
+B. notify
+C. init
+D. dispose
+
+Câu 27:
+
+Selector<Counter, int>(
+  selector: (_, c) => c.count,
+)
+
+👉 rebuild khi?
+
+A. mọi change
+B. count change
+C. init
+D. never
+
+Câu 28:
+
+Selector<Counter, int>(
+  selector: (_, c) => c.count,
+  builder: (_, v, __) => Text("$v"),
+)
+
+👉 nếu notify nhưng count không đổi?
+
+A. rebuild
+B. không rebuild
+C. crash
+D. ignore
+
+Câu 29:
+
+Consumer<Counter>(
+  builder: (_, c, child) => Column(
+    children: [child!, Text("${c.count}")]
+  ),
+  child: Text("Static"),
+)
+
+👉 child rebuild?
+
+A. có
+B. không
+C. đôi khi
+D. crash
+
+Câu 30:
+
+Selector<Counter, Counter>(
+  selector: (_, c) => c,
+)
+
+👉 hiệu quả?
+
+A. tốt
+B. tệ
+C. crash
+D. ignore
+
+Câu 31:
+
+Selector<Counter, int>(
+  selector: (_, c) => c.count % 2,
+)
+
+👉 rebuild khi?
+
+A. mỗi lần
+B. parity đổi
+C. không
+D. crash
+
+Câu 32:
+
+Selector<Counter, List>(
+  selector: (_, c) => c.items,
+)
+
+👉 nếu list mutate?
+
+A. rebuild
+B. không rebuild
+C. crash
+D. random
+
+Câu 33:
+
+c.items.add("A");
+notifyListeners();
+
+👉 Selector rebuild?
+
+A. có
+B. không (same ref)
+C. crash
+D. duplicate
+
+Câu 34:
+
+selector: (_, c) => List.from(c.items)
+
+👉 effect?
+
+A. rebuild đúng
+B. chậm hơn
+C. crash
+D. ignore
+
+Câu 35:
+
+Selector<Counter, int>(
+  selector: (_, c) => c.count,
+  shouldRebuild: (prev, next) => false,
+)
+
+👉 kết quả?
+
+A. luôn rebuild
+B. không bao giờ rebuild
+C. crash
+D. ignore
+
+Câu 36:
+
+Consumer(
+  builder: (_, __, ___) => Text("Hello")
+)
+
+👉 vấn đề?
+
+A. OK
+B. rebuild vô ích
+C. crash
+D. error
+
+Câu 37:
+
+Selector<Counter, int>(
+  selector: (_, c) => c.count,
+)
+
+👉 thiếu gì?
+
+A. builder
+B. context
+C. notify
+D. none
+
+Câu 38:
+
+Selector<Counter, int>(
+  selector: (_, c) => c.count,
+  builder: (_, v, __) => Text("$v"),
+)
+
+👉 best practice?
+
+A. đúng
+B. sai
+C. deprecated
+D. crash
+
+Câu 39:
+
+Consumer<Counter>(
+  builder: (_, c, __) => Text("${c.count}")
+)
+
+👉 so với watch?
+
+A. giống
+B. tối ưu hơn
+C. chậm hơn
+D. lỗi
+
+Câu 40:
+
+context.watch<Counter>().count;
+Consumer<Counter>(...)
+
+👉 vấn đề?
+
+A. OK
+B. double listen
+C. crash
+D. ignore
+
+Câu 41: Provider trong widget tree sai vị trí gây?
+A. UI lỗi
+B. không tìm thấy context
+C. crash
+D. all
+
+Câu 42: notifyListeners quá nhiều gây?
+A. crash
+B. lag
+C. duplicate
+D. ignore
+
+Câu 43: State global nên?
+A. để UI
+B. tách model
+C. static
+D. random
+
+Câu 44: Selector giúp?
+A. UI đẹp
+B. tối ưu rebuild
+C. async
+D. routing
+
+Câu 45: watch trong build gây?
+A. OK
+B. rebuild
+C. crash
+D. ignore
+
+Câu 46: read trong build?
+A. OK
+B. không update
+C. crash
+D. duplicate
+
+Câu 47: Provider vs setState?
+A. giống
+B. global vs local
+C. async
+D. none
+
+Câu 48: Sai lầm lớn nhất?
+A. dùng Provider
+B. rebuild toàn app
+C. async
+D. widget
+
+Câu 49: Performance issue thường do?
+A. DB
+B. rebuild nhiều
+C. API
+D. UI
+
+Câu 50: Clean architecture cần?
+A. UI logic
+B. tách layer
+C. animation
+D. widget

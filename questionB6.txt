@@ -1,0 +1,335 @@
+Câu 1: Database cục bộ dùng để làm gì?
+A. Lưu UI
+B. Lưu dữ liệu offline
+C. Render widget
+D. Call API
+
+Câu 2: Khi nào nên dùng Database thay vì SharedPreferences?
+A. Lưu setting
+B. Lưu token
+C. Lưu danh sách lớn
+D. Lưu boolean
+
+Câu 3: SharedPreferences lưu kiểu gì?
+A. SQL
+B. JSON
+C. Key-Value
+D. Stream
+
+Câu 4: SQLite là loại gì?
+A. NoSQL
+B. SQL
+C. Key-value
+D. Cache
+
+Câu 5: Hive thuộc loại gì?
+A. SQL
+B. NoSQL
+C. REST
+D. API
+
+Câu 6: Isar là gì?
+A. UI library
+B. Database NoSQL
+C. HTTP client
+D. Widget
+
+Câu 7: Isar mạnh hơn Hive ở điểm nào?
+A. UI
+B. Query
+C. API
+D. Render
+
+Câu 8: Collection trong Isar tương đương gì?
+A. Widget
+B. Table
+C. Function
+D. API
+
+Câu 9: CRUD gồm mấy thao tác?
+A. 2
+B. 3
+C. 4
+D. 5
+
+Câu 10: CRUD không bao gồm?
+A. Create
+B. Read
+C. Delete
+D. Render
+
+Câu 11: SQLite dùng ngôn ngữ gì?
+A. Dart
+B. SQL
+C. JSON
+D. XML
+
+Câu 12: Hive lưu dữ liệu theo?
+A. Table
+B. Object
+C. Key-value
+D. Stream
+
+Câu 13: Isar hỗ trợ?
+A. Query nâng cao
+B. UI
+C. Animation
+D. Widget
+
+Câu 14: Hive nhanh vì?
+A. SQL
+B. Memory
+C. Key-value
+D. API
+
+Câu 15: Nhược điểm của SQLite?
+A. Không query
+B. Phải viết SQL
+C. Không lưu được
+D. Không đọc được
+
+Câu 16: Isar cần dùng gì để generate code?
+A. Dio
+B. build_runner
+C. http
+D. provider
+
+Câu 17: Hive không phù hợp cho?
+A. Lưu setting
+B. Lưu list lớn
+C. Query phức tạp
+D. Cache
+
+Câu 18: Isar hỗ trợ filter bằng?
+A. SQL
+B. Dart API
+C. JSON
+D. XML
+
+Câu 19: SQLite phù hợp khi?
+A. Dữ liệu đơn giản
+B. Quan hệ phức tạp
+C. UI
+D. Animation
+
+Câu 20: Hive lưu object bằng?
+A. Adapter
+B. API
+C. SQL
+D. Widget
+
+Câu 21: Isar có tốc độ?
+A. Chậm
+B. Trung bình
+C. Nhanh
+D. Không xác định
+
+Câu 22: Hive có hỗ trợ relation không?
+A. Có
+B. Không
+C. Một phần
+D. Chỉ web
+
+Câu 23: SQLite có thể join table không?
+A. Có
+B. Không
+C. Chỉ mobile
+D. Chỉ web
+
+Câu 24: Isar là database?
+A. Online
+B. Local
+C. Cloud
+D. API
+
+Câu 25: Hive dùng tốt cho?
+A. Query
+B. Search
+C. Cache nhanh
+D. Join
+
+Câu 26: Đoạn này làm gì?
+
+await isar.writeTxn(() async {
+  await isar.todos.put(todo);
+});
+
+A. Delete
+B. Update/Create
+C. Read
+D. Query
+
+Câu 27: writeTxn dùng để?
+A. UI
+B. Transaction
+C. API
+D. Render
+
+Câu 28: Đoạn này trả gì?
+
+isar.todos.where().findAll();
+
+A. 1 item
+B. List
+C. Stream
+D. Map
+
+Câu 29: Code này làm gì?
+
+todo.isDone = true;
+
+A. Create
+B. Update
+C. Delete
+D. Read
+
+Câu 30: Đoạn này?
+
+await isar.todos.delete(id);
+
+A. Read
+B. Update
+C. Delete
+D. Create
+
+Câu 31: Code này là gì?
+
+@collection
+class Todo {}
+
+A. Widget
+B. Model DB
+C. API
+D. Function
+
+Câu 32: Isar.autoIncrement dùng để?
+A. API
+B. ID tự tăng
+C. UI
+D. Query
+
+Câu 33: Code này?
+
+.filter().isDoneEqualTo(true)
+
+A. Query
+B. Delete
+C. Insert
+D. Update
+
+Câu 34: Đoạn này?
+
+titleContains("Flutter")
+
+A. Filter
+B. Delete
+C. Insert
+D. Update
+
+Câu 35: Hive lưu data bằng?
+A. SQL
+B. put()
+C. insert()
+D. add()
+
+Câu 36: Code này?
+
+box.put('key', value);
+
+A. Read
+B. Write
+C. Delete
+D. Query
+
+Câu 37: Code này?
+
+box.get('key');
+
+A. Read
+B. Write
+C. Delete
+D. Update
+
+Câu 38: Code này?
+
+await isar.open(...)
+
+A. mở DB
+B. đóng DB
+C. query
+D. delete
+
+Câu 39: findAll() trả về?
+A. 1 item
+B. List
+C. Map
+D. Stream
+
+Câu 40: Code này?
+
+isar.todos.put(todo);
+
+A. Delete
+B. Create/Update
+C. Query
+D. UI
+
+Câu 41: App To-do nên dùng?
+A. SharedPreferences
+B. Isar
+C. UI
+D. API
+
+Câu 42: Dark mode nên dùng?
+A. SQLite
+B. Hive
+C. SharedPreferences
+D. Isar
+
+Câu 43: App chat realtime nên dùng DB local để?
+A. UI
+B. Cache
+C. Animation
+D. Render
+
+Câu 44: Dữ liệu lớn nên dùng?
+A. SharedPreferences
+B. Database
+C. UI
+D. API
+
+Câu 45: Tìm kiếm nên dùng?
+A. Hive
+B. Isar
+C. SharedPreferences
+D. UI
+
+Câu 46: Query phức tạp nên dùng?
+A. Hive
+B. Isar
+C. SharedPreferences
+D. UI
+
+Câu 47: Lưu token nên dùng?
+A. DB
+B. SharedPreferences
+C. Isar
+D. SQLite
+
+Câu 48: SQLite phù hợp khi?
+A. simple
+B. relation
+C. UI
+D. animation
+
+Câu 49: Isar ưu điểm lớn nhất?
+A. UI
+B. tốc độ + query
+C. API
+D. animation
+
+Câu 50: Sai lầm phổ biến?
+A. dùng DB
+B. dùng SharedPreferences cho data lớn
+C. dùng API
+D. dùng UI

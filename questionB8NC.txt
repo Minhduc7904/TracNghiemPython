@@ -1,0 +1,458 @@
+Câu 2::
+ref.watch(counterProvider);
+ref.read(counterProvider);
+👉 khác gì?
+
+A. giống
+B. watch rebuild, read không
+C. read rebuild
+D. crash
+
+Câu 2:
+ref.read(counterProvider).state++;
+👉 sai gì?
+
+A. OK
+B. thiếu notifier
+C. crash
+D. ignore
+
+Câu 3:
+ref.watch(counterProvider.notifier);
+👉 rebuild khi?
+
+A. state đổi
+B. notifier đổi
+C. không
+D. luôn
+
+Câu 4:
+ref.read(counterProvider.notifier).state++;
+ref.read(counterProvider.notifier).state++;
+👉 rebuild?
+
+A. 2
+B. 1
+C. 0
+D. crash
+
+Câu 5:
+final x = ref.watch(counterProvider);
+final y = ref.watch(counterProvider);
+👉 listener?
+
+A. 1
+B. 2
+C. 0
+D. crash
+
+Câu 6:
+final p = Provider((ref) => []);
+p.add(1);
+👉 kết quả?
+
+A. OK
+B. crash
+C. immutable
+D. ignore
+
+Câu 7:
+final p = StateProvider((ref) => []);
+ref.read(p).add(1);
+👉 rebuild?
+
+A. có
+B. không
+C. crash
+D. duplicate
+
+Câu 8:
+ref.read(p.notifier).state = [...ref.read(p), 1];
+👉 rebuild?
+
+A. có
+B. không
+C. crash
+D. ignore
+
+Câu 9:
+final p = StateProvider((ref) => 0);
+ref.watch(p.notifier);
+👉 effect?
+
+A. rebuild khi state đổi
+B. không rebuild
+C. crash
+D. loop
+
+Câu 10:
+final p = StateProvider.autoDispose((ref) => 0);
+👉 khi nào clear?
+
+A. luôn
+B. khi dispose
+C. khi rebuild
+D. không
+
+Câu 11:
+final p = FutureProvider((ref) async => 10);
+ref.watch(p);
+👉 type?
+
+A. int
+B. Future
+C. AsyncValue
+D. dynamic
+
+Câu 12:
+ref.watch(p).value;
+👉 nguy cơ?
+
+A. crash
+B. null
+C. error
+D. OK
+
+Câu 13:
+ref.watch(p).when(...)
+👉 purpose?
+
+A. map
+B. handle state
+C. filter
+D. none
+
+Câu 14:
+ref.refresh(p);
+👉 effect?
+
+A. rebuild
+B. refetch
+C. crash
+D. ignore
+
+Câu 15:
+FutureProvider + watch trong build
+👉 issue?
+
+A. OK
+B. gọi API nhiều lần
+C. crash
+D. none
+
+Câu 16:
+class A extends Notifier<int> {
+  int build() => 0;
+}
+👉 thiếu gì?
+
+A. override
+B. state
+C. constructor
+D. nothing
+
+Câu 17:
+state++;
+👉 rebuild?
+
+A. có
+B. không
+C. crash
+D. duplicate
+
+Câu 18:
+state = state;
+👉 rebuild?
+
+A. có
+B. không
+C. crash
+D. loop
+
+Câu 19:
+state = [...state];
+👉 purpose?
+
+A. clone
+B. rebuild
+C. reset
+D. delete
+
+Câu 20:
+ref.watch(provider.notifier)
+👉 sai gì?
+
+A. OK
+B. không nên
+C. crash
+D. deprecated
+
+Câu 21:
+ref.watch(a);
+ref.watch(b);
+👉 listener?
+
+A. 1
+B. 2
+C. 0
+D. crash
+
+Câu 22:
+ref.watch(p);
+setState(() {});
+👉 vấn đề?
+
+A. OK
+B. double rebuild
+C. crash
+D. ignore
+
+Câu 23:
+ref.watch(p);
+Navigator.push(...)
+👉 nguy cơ?
+
+A. leak
+B. context invalid
+C. crash
+D. none
+
+Câu 24:
+ref.read(p);
+👉 rebuild?
+
+A. có
+B. không
+C. crash
+D. đôi khi
+
+Câu 25:
+ref.watch(p.select((v) => v % 2));
+👉 rebuild khi?
+
+A. mỗi lần
+B. parity đổi
+C. không
+D. crash
+
+Câu 26:
+ref.watch(p.select((v) => v));
+👉 effect?
+
+A. tối ưu
+B. vô nghĩa
+C. crash
+D. ignore
+
+Câu 27:
+ref.watch(p.select((v) => List.from(v)));
+👉 effect?
+
+A. luôn rebuild
+B. không
+C. crash
+D. optimize
+
+Câu 28:
+ref.watch(p.select((v) => v.length));
+👉 rebuild?
+
+A. khi add/remove
+B. mỗi lần
+C. không
+D. crash
+
+Câu 29:
+ref.watch(p.select((v) => v.first));
+👉 nguy cơ?
+
+A. crash
+B. null
+C. ignore
+D. none
+
+Câu 30:
+select + mutable list
+👉 bug?
+
+A. không rebuild
+B. crash
+C. duplicate
+D. none
+
+Câu 31:
+
+Riverpod không cần gì?
+A. ref
+B. context
+C. provider
+D. state
+
+Câu 32:
+await something();
+ref.read(...)
+👉 safe?
+
+A. luôn
+B. có thể lỗi
+C. crash
+D. ignore
+
+Câu 33:
+ref.watch trong async
+👉 vấn đề?
+
+A. OK
+B. sai lifecycle
+C. crash
+D. none
+
+Câu 34:
+
+Riverpod detect lỗi khi nào?
+A. runtime
+B. compile
+C. deploy
+D. test
+
+Câu 35:
+ref.read trong build
+👉 OK?
+
+A. OK
+B. không nên
+C. crash
+D. ignore
+
+Câu 36:
+ref.listen(...)
+👉 purpose?
+
+A. rebuild
+B. side-effect
+C. state
+D. none
+
+Câu 37:
+ref.listen(p, (_, next) {
+ print(next);
+});
+👉 rebuild?
+
+A. có
+B. không
+C. crash
+D. đôi khi
+
+Câu 38:
+ref.invalidate(p);
+👉 effect?
+
+A. reset
+B. rebuild
+C. crash
+D. ignore
+
+Câu 39:
+ref.keepAlive();
+👉 dùng khi?
+
+A. autoDispose
+B. rebuild
+C. crash
+D. ignore
+
+Câu 40:
+ref.onDispose(...)
+👉 purpose?
+
+A. cleanup
+B. rebuild
+C. state
+D. none
+
+Câu 41:
+ref.watch(p);
+ref.watch(p);
+👉 listener?
+
+A. 1
+B. 2
+C. 0
+D. crash
+
+Câu 42:
+ref.read(p).state++;
+👉 sai gì?
+
+A. OK
+B. thiếu notifier
+C. crash
+D. ignore
+
+Câu 43:
+ref.watch(p.notifier).state++;
+👉 bug?
+
+A. OK
+B. rebuild loop
+C. crash
+D. ignore
+
+Câu 44:
+FutureProvider + select
+👉 effect?
+
+A. optimize
+B. crash
+C. useless
+D. duplicate
+
+Câu 45:
+Notifier + mutable state
+👉 bug?
+
+A. không rebuild
+B. crash
+C. duplicate
+D. none
+
+Câu 46:
+
+Riverpod giúp gì nhất?
+A. UI
+B. logic
+C. performance
+D. tất cả
+
+Câu 47:
+
+State nên đặt ở đâu?
+A. widget
+B. provider
+C. global var
+D. static
+
+Câu 48:
+
+Khi nào dùng Notifier?
+A. đơn giản
+B. phức tạp
+C. UI
+D. none
+
+Câu 49:
+
+Sai lầm lớn nhất?
+A. dùng watch sai
+B. mutate state
+C. không select
+D. tất cả
+
+Câu 50:
+
+Riverpod mindset là gì?
+A. UI-driven
+B. state-driven
+C. API-driven
+D. random
